@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Future Me Notes — All Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #0a0a0e;
+            --sur: #14141a;
+            --sur2: #1c1c25;
+            --bdr: #252530;
+            --txt: #f0f0f8;
+            --mut: #64648a;
+            --acc: #6366f1;
+            --acc2: #a78bfa;
+            --ok: #4ade80;
+            --err: #f87171;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+            min-height: 100vh;
+            padding: 0
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            background: var(--sur);
+            border-bottom: 1px solid var(--bdr);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand-ico {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--mut);
+            margin-top: 2px
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .btn-acc {
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            color: #fff
+        }
+
+        .btn-acc:hover {
+            opacity: .87;
+            transform: translateY(-1px)
+        }
+
+        .btn-ghost {
+            background: var(--sur2);
+            color: var(--mut);
+            border: 1px solid var(--bdr)
+        }
+
+        .btn-ghost:hover {
+            color: var(--txt);
+            border-color: var(--mut)
+        }
+
+        .btn-danger {
+            background: rgba(248, 113, 113, .1);
+            color: var(--err);
+            border: 1px solid rgba(248, 113, 113, .2)
+        }
+
+        .btn-danger:hover {
+            background: rgba(248, 113, 113, .2)
+        }
+
+        /* ── Main ── */
+        .main {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 24px 22px
+        }
+
+        /* ── Stats ── */
+        .stats {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            flex-wrap: wrap
+        }
+
+        .stat-card {
+            background: var(--sur);
+            border: 1px solid var(--bdr);
+            border-radius: 10px;
+            padding: 12px 18px;
+            flex: 1;
+            min-width: 120px
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--acc2)
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--mut);
+            margin-top: 2px
+        }
+
+        /* ── Search ── */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 20px
+        }
+
+        .search-wrap input {
+            width: 100%;
+            background: var(--sur);
+            border: 1px solid var(--bdr);
+            border-radius: 10px;
+            color: var(--txt);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            padding: 11px 16px 11px 40px;
+            outline: none;
+            transition: .18s
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--acc)
+        }
+
+        .search-wrap input::placeholder {
+            color: var(--mut)
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--mut);
+            font-size: 15px;
+            pointer-events: none
+        }
+
+        /* ── Group ── */
+        .group {
+            margin-bottom: 20px
+        }
+
+        .group-hdr {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        .group-hdr h2 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--txt)
+        }
+
+        .group-hdr .site-chip {
+            font-size: 10px;
+            color: var(--acc2);
+            background: rgba(167, 139, 250, .1);
+            border: 1px solid rgba(167, 139, 250, .2);
+            border-radius: 12px;
+            padding: 2px 8px
+        }
+
+        .group-hdr .ct {
+            font-size: 11px;
+            color: var(--mut)
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 10px
+        }
+
+        /* ── Note card ── */
+        .note-card {
+            background: var(--sur);
+            border: 1px solid var(--bdr);
+            border-radius: 10px;
+            padding: 11px 13px;
+            display: flex;
+            gap: 9px;
+            transition: border-color .15s;
+            position: relative
+        }
+
+        .note-card:hover {
+            border-color: var(--acc)
+        }
+
+        .n-bar {
+            width: 3px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            align-self: stretch
+        }
+
+        .n-body {
+            flex: 1;
+            min-width: 0
+        }
+
+        .n-site {
+            font-size: 10px;
+            color: var(--mut);
+            margin-bottom: 3px
+        }
+
+        .n-text {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--txt);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 5px
+        }
+
+        .n-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 12px;
+            font-weight: 500
+        }
+
+        .b-pin {
+            background: rgba(251, 191, 36, .15);
+            color: #fbbf24
+        }
+
+        .b-url {
+            background: rgba(96, 165, 250, .15);
+            color: #60a5fa
+        }
+
+        .b-rem {
+            background: rgba(251, 113, 133, .15);
+            color: #fb7185
+        }
+
+        .b-exp {
+            background: rgba(248, 113, 113, .1);
+            color: #f87171
+        }
+
+        .n-del {
+            position: absolute;
+            top: 8px;
+            right: 9px;
+            background: none;
+            border: none;
+            color: var(--mut);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px;
+            border-radius: 4px;
+            transition: .15s;
+            line-height: 1
+        }
+
+        .n-del:hover {
+            color: var(--err);
+            background: rgba(248, 113, 113, .1)
+        }
+
+        /* ── Empty / No results ── */
+        .empty {
+            text-align: center;
+            padding: 48px 16px;
+            color: var(--mut)
+        }
+
+        .empty .ico {
+            font-size: 40px;
+            margin-bottom: 12px
+        }
+
+        .empty p {
+            font-size: 13px
+        }
+
+        /* ── Toast ── */
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--sur2);
+            border: 1px solid var(--bdr);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 12.5px;
+            color: var(--txt);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+            z-index: 9999
+        }
+
+        #toast.show {
+            opacity: 1
+        }
+
+        #toast.ok {
+            border-color: rgba(74, 222, 128, .3);
+            color: var(--ok)
+        }
+
+        #toast.err {
+            border-color: rgba(248, 113, 113, .3);
+            color: var(--err)
+        }
+
+        /* ── Hidden file input ── */
+        #import-file {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand-ico">📝</div>
+            <div>
+                <div class="brand-title">Future Me Notes</div>
+                <div class="brand-sub">All Notes Dashboard</div>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-acc" id="btn-export">📤 Export JSON</button>
+            <button class="btn btn-ghost" id="btn-import">📥 Import JSON</button>
+            <button class="btn btn-danger" id="btn-clear">🗑️ Clear All</button>
+            <input type="file" id="import-file" accept=".json" />
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num" id="stat-notes">–</div>
+                <div class="stat-lbl">Total Notes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-sites">–</div>
+                <div class="stat-lbl">Sites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-pinned">–</div>
+                <div class="stat-lbl">Pinned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-expiring">–</div>
+                <div class="stat-lbl">With Reminders</div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search" placeholder="Search notes across all sites…" />
+        </div>
+
+        <!-- Notes grouped by hostname -->
+        <div id="groups-container"></div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="options.js"></script>
+</body>
+
+</html>

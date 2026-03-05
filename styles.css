@@ -1,0 +1,25 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Future Me Notes — Widget Styles
+   All rules are scoped to #fmn-widget via the !important inline approach in
+   content.js. This file is included as a content_script CSS only as a safety
+   net and to satisfy the manifest reference. The real styling is done inline.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Prevent any page-level CSS from bleeding into the widget container */
+#fmn-widget {
+  all: initial !important;
+}
+
+/* Custom scrollbar for the note body */
+#fmn-body::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+#fmn-body::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#fmn-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-radius: 2px !important;
+}
